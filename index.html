@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>✧･ﾟ: * it's oboever *:･ﾟ✧</title>
+<style>
+  body {
+    margin: 0;
+    padding: 40px 20px;
+    background: repeating-linear-gradient(
+      45deg,
+      #ffd6e8,
+      #ffd6e8 20px,
+      #d6ffe0 20px,
+      #d6ffe0 40px
+    );
+    font-family: "Comic Sans MS", "Comic Sans", cursive, sans-serif;
+    text-align: center;
+    cursor: default;
+    overflow-x: hidden;
+  }
+
+  .marquee-wrap {
+    background: #ffb6d9;
+    border: 4px dashed #7fdc9c;
+    padding: 6px 0;
+    margin-bottom: 30px;
+  }
+
+  marquee {
+    font-size: 20px;
+    color: #d1006e;
+    font-weight: bold;
+  }
+
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 900;
+    font-size: 90px;
+    margin: 10px 0 5px 0;
+    color: #ff4fa3;
+    text-shadow:
+      3px 3px 0 #baffcb,
+      -2px -2px 0 #baffcb,
+      2px -2px 0 #baffcb,
+      -2px 2px 0 #baffcb,
+      6px 6px 10px rgba(0,0,0,0.15);
+    letter-spacing: 2px;
+  }
+
+  .subtitle {
+    font-size: 18px;
+    color: #2e8b57;
+    margin-bottom: 30px;
+    font-style: italic;
+  }
+
+  .table-frame {
+    display: inline-block;
+    background: #fff0f7;
+    border: 6px ridge #9ee8b5;
+    padding: 20px;
+    box-shadow: 8px 8px 0px #ffb6d9;
+  }
+
+  .media-row {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .media-box {
+    background: #eaffef;
+    border: 4px double #ff8fc7;
+    padding: 10px;
+  }
+
+  .media-box img {
+    display: block;
+    max-width: 480px;
+    max-height: 480px;
+    width: 100%;
+    height: auto;
+    image-rendering: pixelated;
+  }
+
+  .caption {
+    font-size: 12px;
+    color: #d1006e;
+    margin-top: 6px;
+  }
+
+  .under-construction {
+    margin-top: 40px;
+    font-size: 14px;
+    color: #2e8b57;
+    font-weight: bold;
+  }
+
+  hr.divider {
+    border: none;
+    height: 4px;
+    background: repeating-linear-gradient(
+      90deg,
+      #ff8fc7,
+      #ff8fc7 10px,
+      #8fe6a8 10px,
+      #8fe6a8 20px
+    );
+    width: 60%;
+    margin: 40px auto;
+  }
+
+  .guestbook {
+    display: inline-block;
+    background: #d6ffe0;
+    border: 3px solid #ff4fa3;
+    padding: 10px 20px;
+    font-size: 14px;
+    color: #d1006e;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 0;
+  }
+
+  .guestbook:hover {
+    background: #ffd6e8;
+    border-color: #2e8b57;
+  }
+
+  .sparkle {
+    position: fixed;
+    pointer-events: none;
+    font-size: 18px;
+    user-select: none;
+    animation: sparkle-fade 700ms ease-out forwards;
+    z-index: 9999;
+  }
+
+  @keyframes sparkle-fade {
+    0% {
+      opacity: 1;
+      transform: translate(0, 0) scale(1) rotate(0deg);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(var(--dx), var(--dy)) scale(0.4) rotate(120deg);
+    }
+  }
+</style>
+</head>
+<body>
+
+  <div class="marquee-wrap">
+    <marquee behavior="scroll" direction="left">
+      ★彡 welcome to my page ~*~ sign the guestbook ~*~ best viewed at 800x600 彡★
+    </marquee>
+  </div>
+
+  <h1>it's oboever</h1>
+  <div class="subtitle">~*~ a page that will never, ever end ~*~</div>
+
+  <div class="table-frame">
+    <div class="media-row">
+      <div class="media-box">
+        <!-- Replace src with your GIF -->
+        <img src="your-gif-here.gif" alt="my gif">
+        <div class="caption">(insert gif here)</div>
+      </div>
+      <div class="media-box">
+        <!-- Replace src with your picture -->
+        <img src="your-picture-here.jpg" alt="my picture">
+        <div class="caption">(insert pic here)</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <a href="#" class="guestbook">📖 sign my guestbook 📖</a>
+
+  <div class="under-construction">
+    🚧 this site is always under construction 🚧
+  </div>
+
+<script>
+  const sparkleChars = ['✦', '✧', '⋆', '✩', '★', '·'];
+
+  document.addEventListener('mousemove', (e) => {
+    // throttle a bit so it doesn't flood the DOM
+    if (Math.random() > 0.6) return;
+
+    const sparkle = document.createElement('div');
+    sparkle.className = 'sparkle';
+    sparkle.textContent = sparkleChars[Math.floor(Math.random() * sparkleChars.length)];
+    sparkle.style.left = e.clientX + 'px';
+    sparkle.style.top = e.clientY + 'px';
+    sparkle.style.color = Math.random() > 0.5 ? '#ff4fa3' : '#2e8b57';
+
+    const dx = (Math.random() - 0.5) * 60;
+    const dy = (Math.random() - 0.5) * 60 - 20;
+    sparkle.style.setProperty('--dx', dx + 'px');
+    sparkle.style.setProperty('--dy', dy + 'px');
+
+    document.body.appendChild(sparkle);
+    setTimeout(() => sparkle.remove(), 700);
+  });
+</script>
+
+</body>
+</html>
