@@ -74,13 +74,14 @@
   .media-box {
     background: #eaffef;
     border: 4px double #ff8fc7;
-    padding: 10px;
+    padding: 14px;
+    width: 650px;
+    max-width: 90vw;
+    box-sizing: border-box;
   }
 
   .media-box img {
     display: block;
-    max-width: 480px;
-    max-height: 480px;
     width: 100%;
     height: auto;
     image-rendering: pixelated;
@@ -128,6 +129,35 @@
   .guestbook:hover {
     background: #ffd6e8;
     border-color: #2e8b57;
+  }
+
+  .poem-bouncer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 500;
+    pointer-events: none;
+    background: #fff0f7;
+    border: 3px solid #ff4fa3;
+    box-shadow: 4px 4px 0 #9ee8b5;
+    padding: 10px 16px;
+    white-space: pre-line;
+    text-align: center;
+    font-family: "Times New Roman", serif;
+    font-weight: bold;
+    font-size: 18px;
+    line-height: 1.6;
+    color: #d1006e;
+  }
+
+  .poem-spin {
+    display: inline-block;
+    animation: poem-spin-anim 4s linear infinite;
+  }
+
+  @keyframes poem-spin-anim {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
   }
 
   .sparkle {
@@ -185,6 +215,10 @@
     🚧 this site is always under construction 🚧
   </div>
 
+  <div class="poem-bouncer" id="poemBouncer">
+    <div class="poem-spin">床前明月光<br>疑是地上霜<br>举头望明月<br>低头思故乡</div>
+  </div>
+
 <script>
   const sparkleChars = ['✦', '✧', '⋆', '✩', '★', '·'];
 
@@ -207,6 +241,31 @@
     document.body.appendChild(sparkle);
     setTimeout(() => sparkle.remove(), 700);
   });
+
+  // DVD-screensaver style bounce for the poem box
+  const poemEl = document.getElementById('poemBouncer');
+  let px = Math.random() * (window.innerWidth - 200);
+  let py = Math.random() * (window.innerHeight - 150);
+  let vx = 2.2;
+  let vy = 1.7;
+
+  function bounceLoop() {
+    const w = poemEl.offsetWidth || 200;
+    const h = poemEl.offsetHeight || 150;
+
+    px += vx;
+    py += vy;
+
+    if (px <= 0) { px = 0; vx = Math.abs(vx); }
+    if (px + w >= window.innerWidth) { px = window.innerWidth - w; vx = -Math.abs(vx); }
+    if (py <= 0) { py = 0; vy = Math.abs(vy); }
+    if (py + h >= window.innerHeight) { py = window.innerHeight - h; vy = -Math.abs(vy); }
+
+    poemEl.style.transform = `translate(${px}px, ${py}px)`;
+    requestAnimationFrame(bounceLoop);
+  }
+
+  requestAnimationFrame(bounceLoop);
 </script>
 
 </body>
