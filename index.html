@@ -34,6 +34,11 @@
     font-weight: bold;
   }
 
+  marquee a {
+    color: #0000EE;
+    text-decoration: underline;
+  }
+
   h1 {
     font-family: Georgia, "Times New Roman", serif;
     font-weight: 900;
@@ -107,6 +112,13 @@
     image-rendering: pixelated;
   }
 
+  .emoji-gif {
+    height: 1em;
+    width: auto;
+    vertical-align: -0.15em;
+    display: inline-block;
+  }
+
   .under-construction {
     margin-top: 40px;
     font-size: 14px;
@@ -152,7 +164,7 @@
   }
 
   .guestbook img {
-    height: 90px;
+    height: 135px;
     width: auto;
     display: block;
   }
@@ -220,7 +232,7 @@
 
   <div class="marquee-wrap">
     <marquee behavior="scroll" direction="left">
-      ★彡 SEOUL, DECEMBER 1, 1992 — REPUBLIC OF KOREA AND REPUBLIC OF SOUTH AFRICA FORMALLY ESTABLISH DIPLOMATIC RELATIONS ★ HISTORIC ACCORD ENDS DECADES OF SEPARATION, OPENS NEW CHAPTER IN KOREA-AFRICA TIES 彡★
+      The oboe (<a href="https://en.wikipedia.org/wiki/Help:IPA/English" target="_blank" rel="noopener">/ˈoʊboʊ/</a> <a href="https://en.wikipedia.org/wiki/Help:Pronunciation_respelling_key" target="_blank" rel="noopener">OH-boh</a>) is a type of <a href="https://en.wikipedia.org/wiki/Double-reed" target="_blank" rel="noopener">double-reed</a> <a href="https://en.wikipedia.org/wiki/Woodwind_instrument" target="_blank" rel="noopener">woodwind instrument</a>. Oboes are usually made of wood, but may also be made of synthetic materials, such as plastic, resin, or hybrid composites.
     </marquee>
   </div>
 
@@ -238,11 +250,11 @@
 
   <button type="button" id="spawnBtn" class="guestbook">
     <img src="what.webp" alt="">
-    📖 sign my guestbook 📖
+    <img src="joever.gif" alt="" class="emoji-gif"> sign my guestbook <img src="joever.gif" alt="" class="emoji-gif">
   </button>
 
   <div class="under-construction">
-    🚧 this site is always under construction 🚧
+    <img src="joever.gif" alt="" class="emoji-gif"> this site is always under construction <img src="joever.gif" alt="" class="emoji-gif">
   </div>
 
 <script>
@@ -296,7 +308,7 @@
 
     const spinEl = document.createElement('div');
     spinEl.className = 'poem-spin';
-    spinEl.textContent = 'Caecilius est in horto (花园).';
+    spinEl.textContent = 'A musician who plays the oboe is called an oboer!';
     spinEl.style.animationDuration = (2 + Math.random() * 4) + 's';
     if (Math.random() > 0.5) spinEl.style.animationDirection = 'reverse';
 
